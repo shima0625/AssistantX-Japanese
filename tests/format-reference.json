@@ -1,0 +1,1407 @@
+{
+  "Weather": {
+    "snippet.current": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "snippet.forecast": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "city.unknown": [],
+    "city.fallback": [],
+    "rain.forecast.yes": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "rain.forecast.yes.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "rain.forecast.no": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "rain.forecast.no.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "rain.now.yes": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "rain.now.later": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "rain.now.no": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "rain.now.yes.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "rain.now.no.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "temperature.forecast.celsius": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "temperature.forecast.fahrenheit": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "temperature.forecast.celsius.saved": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "temperature.forecast.fahrenheit.saved": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "temperature.now.celsius": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "ld"
+      ]
+    ],
+    "temperature.now.fahrenheit": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "ld"
+      ]
+    ],
+    "temperature.now.celsius.saved": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "ld"
+      ]
+    ],
+    "temperature.now.fahrenheit.saved": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "ld"
+      ]
+    ],
+    "sun.forecast.yes": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "sun.forecast.yes.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "sun.forecast.no": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "sun.forecast.no.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "sun.now.sunny": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "sun.now.partly": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "sun.now.no": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "sun.now.sunny.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "sun.now.partly.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "sun.now.no.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "clouds.forecast.yes": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "clouds.forecast.yes.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "clouds.forecast.no": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "clouds.forecast.no.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "clouds.now.cloudy": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "clouds.now.partly": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "clouds.now.no": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "clouds.now.cloudy.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "clouds.now.partly.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "clouds.now.no.saved": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "day.now": [],
+    "day.today": [],
+    "day.tonight": [],
+    "day.tomorrow": [],
+    "day.tomorrow.night": [],
+    "day.on": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "rain.day.yes": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "rain.day.no": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "snow.day.yes": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "snow.day.no": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.day.yes": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.day.no": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "clouds.day.yes": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "clouds.day.no": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "fog.yes": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "fog.no": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "wind.yes": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "wind.no": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "snow.now.yes": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "snow.forecast.yes": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "snow.forecast.no": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "humidity.value": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "ld"
+      ]
+    ],
+    "humidity.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "temp.high": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "temp.low": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "temp.range": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "d"
+      ],
+      [
+        4,
+        "d"
+      ]
+    ],
+    "forecast.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "jacket.coat": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "jacket.jacket": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "jacket.none": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "jacket.coat.now": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "jacket.jacket.now": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "jacket.none.now": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "d"
+      ]
+    ],
+    "jacket.rain": [],
+    "sun.rise.today": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.rise.past": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.rise.day": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "sun.set.today": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.set.past": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.set.day": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "sun.up": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.down.before": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.down.after": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.until.rise": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "sun.until.set": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "sun.until.rise.tomorrow": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "sun.until.set.tomorrow": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "daylight": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "sun.polar.up": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.polar.down": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "sun.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "duration.hours.one": [
+      [
+        1,
+        "ld"
+      ]
+    ],
+    "duration.hours.other": [
+      [
+        1,
+        "ld"
+      ]
+    ],
+    "duration.minutes.one": [
+      [
+        1,
+        "ld"
+      ]
+    ],
+    "duration.minutes.other": [
+      [
+        1,
+        "ld"
+      ]
+    ],
+    "moon.phase.0": [],
+    "moon.phase.1": [],
+    "moon.phase.2": [],
+    "moon.phase.3": [],
+    "moon.phase.4": [],
+    "moon.phase.5": [],
+    "moon.phase.6": [],
+    "moon.phase.7": [],
+    "moon.full.yes": [],
+    "moon.full.no": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "moon.next.full": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "moon.new.tonight": [],
+    "moon.next.new": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "stale.insight.minute.other": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ]
+    ],
+    "stale.insight.hour.one": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "stale.insight.hour.other": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ]
+    ],
+    "stale.insight.day": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "stale.weather.minute.other": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ]
+    ],
+    "stale.weather.hour.one": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "stale.weather.hour.other": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ]
+    ],
+    "stale.weather.day": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "stale.forecast.minute.other": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ]
+    ],
+    "stale.forecast.hour.one": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "stale.forecast.hour.other": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ]
+    ],
+    "stale.forecast.day": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "error.card": [],
+    "error.update": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "error.current": [],
+    "location.denied": [],
+    "location.disabled": [],
+    "location.restricted": [],
+    "location.nofix": [],
+    "cities.none": [],
+    "cities.noapp": [],
+    "install.question": [],
+    "install.confirm": [],
+    "install.deny": [],
+    "pick.several": [],
+    "pick.notfound": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "pick.any": [],
+    "pick.repeat": [
+      [
+        1,
+        "@"
+      ]
+    ]
+  },
+  "Stocks": {
+    "name.fallback": [],
+    "pe.value": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "pe.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "marketcap.value": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "marketcap.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "magnitude.thousand": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "magnitude.million": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "magnitude.billion": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "magnitude.trillion": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "dividend.value": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "dividend.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "volume.value": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "volume.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "dayrange.value": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "dayrange.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "yearrange.value": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "yearrange.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "open.value": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "open.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "direction.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "direction.unchanged": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "direction.unchanged.price": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "direction.up": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "direction.up.price": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "direction.up.noamount": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "direction.up.noamount.price": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "direction.down": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "direction.down.price": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "direction.down.noamount": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "direction.down.noamount.price": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "quote.none": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "quote.nochange": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "quote.unchanged": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "quote.up": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "quote.up.noamount": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "quote.down": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ],
+      [
+        3,
+        "@"
+      ]
+    ],
+    "quote.down.noamount": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "market.item.unchanged": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "market.item.up": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "market.item.up.noamount": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "market.item.down": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "market.item.down.noamount": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "market.sentence": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "market.none": [],
+    "stale.unknown": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "stale.minutes.one": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "stale.minutes.other": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ]
+    ],
+    "stale.hours.one": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "stale.hours.other": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "d"
+      ]
+    ],
+    "stale.day": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "snippet.default": [],
+    "disambiguation.prompt": [],
+    "disambiguation.item": [
+      [
+        1,
+        "@"
+      ],
+      [
+        2,
+        "@"
+      ]
+    ],
+    "error.unavailable": [],
+    "error.stale.market": [],
+    "error.stale.stock": [
+      [
+        1,
+        "@"
+      ]
+    ],
+    "error.nostocks": [],
+    "error.untracked": [],
+    "change.unsupported": [],
+    "install.question": [],
+    "install.confirm": [],
+    "install.deny": [],
+    "disambiguation.repeat": [
+      [
+        1,
+        "@"
+      ]
+    ]
+  }
+}
