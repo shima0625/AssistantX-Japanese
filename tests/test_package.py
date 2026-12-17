@@ -11,11 +11,13 @@ STAGE = ROOT / 'build/package'
 BASE = 'Library/Application Support/AssistantX/Plugins'
 FILES = [f'{BASE}/{name}.asxplugin/{name}.dylib' for name in ('Weather', 'Stocks')]
 
-def check_macho(path):
-    data = path.read_bytes()
-    magic, cpu, subtype, kind, count, _, _ = struct.unpack_from('<7I', data)
-    assert (magic, cpu, subtype, kind) == (0xfeedface, 12, 9, 6), path
-    position, minimum, signed = 28, None, False
+def check_slice(data, label):
+    magic, cpu, subtype, kind, count = struct.unpack_from('<5I', data)
+    expected = {(0xfeedface, 12, 9): 0x50000, (0xfeedfacf, 0x0100000c, 0): 0x70000}
+    key = (magic, cpu, subtype & 0xff)
+    assert key in expected and kind == 6, label
+    position = 32 if magic == 0xfeedfacf else 28
+    minimum, signed = None, False
     for _ in range(count):
         cmd, size = struct.unpack_from('<2I', data, position)
         assert size >= 8 and position + size <= len(data)
@@ -23,7 +25,18 @@ def check_macho(path):
         if cmd == 0x1d: signed = True
         assert cmd != 0x24, 'macOS向けの成果物'
         position += size
-    assert minimum == 0x50000 and signed, path
+    assert minimum == expected[key] and signed, label
+    return cpu
+
+def check_macho(path):
+    data = path.read_bytes()
+    assert struct.unpack_from('>I', data)[0] == 0xcafebabe, path
+    count = struct.unpack_from('>I', data, 4)[0]
+    cpus = []
+    for index in range(count):
+        _, _, offset, size, _ = struct.unpack_from('>5I', data, 8 + 20 * index)
+        cpus.append(check_slice(data[offset:offset + size], f'{path} #{index}'))
+    assert sorted(cpus) == [12, 0x0100000c], path
 
 def lifecycle():
     with tempfile.TemporaryDirectory(prefix='package-test-', dir=ROOT / 'build') as folder:
@@ -59,4 +72,4 @@ def lifecycle():
 
 for relative in FILES: check_macho(STAGE / relative)
 lifecycle()
-print('配布物: armv7・iOS 5.0・署名、追加・更新・削除・導入中断時の復元を確認しました。')
+print('配布物: armv7(iOS 5.0)・arm64(iOS 7.0)・署名、追加・更新・削除・導入中断時の復元を確認しました。')

@@ -3,11 +3,11 @@
 > [!CAUTION]
 > **このTweakは、生成AIとの対話によるバイブコーディングで開発しています。コードと文書にAI生成部分があります。**
 
-iOS 5・6のAssistantXで、Appleが聞き取った日本語から天気と株価を調べるTweakです。登録済みの都市や銘柄を使い、Siriに結果を表示します。
+iOS 5〜7のAssistantXで、Appleが聞き取った日本語から天気と株価を調べるTweakです。登録済みの都市や銘柄を使い、Siriに結果を表示します。
 
 ## 動作環境
 
-脱獄済みiOS 5・6、AssistantX 1.3.1、Weather & Stocksが必要です。iPhone 5（iOS 6.1.4）でプラグインの読み込みと日本語・英語の解析を確認しました。
+脱獄済みiOS 5〜7、AssistantX 1.3.1、Weather & Stocksが必要です。iPhone 5（iOS 6.1.4）でプラグインの読み込みと日本語・英語の解析を確認しました。iOS 5とiOS 7（32bit・64bit端末とも）は実機で確認していません。
 
 ## 導入
 
@@ -25,7 +25,7 @@ AssistantXの天気・株価プラグインを読み込み、日本語の問い�
 
 ## ビルド
 
-TheosのLinux用iPhoneツールチェーンとiPhoneOS 5.1 SDK、Python 3、`dpkg-deb`を使用します。`bash tools/build-japanese.sh`、`python3 tools/package-japanese.py`の順に実行すると、`build/`にdebが生成されます。`python3 tests/test_package.py`でパッケージの復元処理を確認できます。
+TheosのLinux用iPhoneツールチェーン、iPhoneOS 5.1 SDK（armv7）とiPhoneOS 7.0 SDK（arm64。Xcode 5.0.2に同梱）、Python 3、`dpkg-deb`を使用します。`bash tools/build-japanese.sh`、`python3 tools/package-japanese.py`の順に実行すると、`build/`にdebが生成されます。`python3 tests/test_package.py`でパッケージの復元処理を確認できます。
 
 ## ライセンス
 
