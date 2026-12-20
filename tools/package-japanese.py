@@ -34,14 +34,14 @@ def main():
         shutil.copy2(ROOT / document, documentation / document)
     (debian / 'control').write_text(f'''Package: {PACKAGE}
 Name: AssistantX Japanese
-Version: 0.3.0
+Version: 0.4.0
 Architecture: iphoneos-arm
 Description: Japanese weather and stocks for AssistantX on iOS 5 to 7.
 Maintainer: shima
 Author: shima; AssistantX by Requis
 Homepage: https://github.com/shima0625/AssistantX-Japanese
 Section: Tweaks
-Depends: com.skyglow.assistantx (= 1.3.1), firmware (>= 5.0), firmware (<< 8.0)
+Depends: com.skyglow.assistantx (>= 1.3.1), firmware (>= 5.0), firmware (<< 8.0)
 ''', encoding='utf-8')
     common = f'''#!/bin/sh
 set -eu
@@ -74,7 +74,7 @@ esac
     for path in stage.rglob('*'):
         if path.is_dir(): path.chmod(0o755)
         elif path.parent != debian: path.chmod(0o644)
-    output = ROOT / f'build/{PACKAGE}_0.3.0_iphoneos-arm.deb'
+    output = ROOT / f'build/{PACKAGE}_0.4.0_iphoneos-arm.deb'
     # DrvFS may expose chmod(0755) as 0777. Pack from a Linux temporary directory.
     with tempfile.TemporaryDirectory(prefix='assistantx-ja-package-') as temporary:
         native = Path(temporary) / 'package'

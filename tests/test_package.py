@@ -62,9 +62,16 @@ def lifecycle():
         for relative in FILES:
             assert (root / (relative + '.assistantx-original')).read_bytes() == b'original-plugin'
             (root / relative).unlink()
+        # An AssistantX update installs its new plugins at the diverted path.
+        for relative in FILES:
+            path = subprocess.run([str(wrapper), '--truename', '/' + relative], env=env, check=True,
+                                  stdout=subprocess.PIPE, text=True).stdout.strip()
+            assert path == '/' + relative + '.assistantx-original', path
+            (root / path.lstrip('/')).write_bytes(b'updated-plugin')
         script('postrm', 'remove')
         for relative in FILES:
-            assert (root / relative).read_bytes() == b'original-plugin'
+            assert (root / relative).read_bytes() == b'updated-plugin'
+            (root / relative).write_bytes(b'original-plugin')
             assert not (root / (relative + '.assistantx-original')).exists()
         script('preinst', 'install')
         script('postrm', 'abort-install')
@@ -72,4 +79,4 @@ def lifecycle():
 
 for relative in FILES: check_macho(STAGE / relative)
 lifecycle()
-print('配布物: armv7(iOS 5.0)・arm64(iOS 7.0)・署名、追加・更新・削除・導入中断時の復元を確認しました。')
+print('配布物: armv7(iOS 5.0)・arm64(iOS 7.0)・署名、追加・更新・本体の更新・削除・導入中断時の復元を確認しました。')

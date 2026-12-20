@@ -3,14 +3,17 @@
 #include <dlfcn.h>
 int main(int argc, char **argv) {
     @autoreleasepool {
-        if (argc != 3) return 2;
+        // With "incompatible", expect the official parsers to be left untouched.
+        if (argc != 3 && argc != 4) return 2;
+        BOOL incompatible = argc == 4;
         void *handle = dlopen(argv[1], RTLD_NOW | RTLD_LOCAL);
         if (!handle) { puts(dlerror()); return 1; }
         int (*install)(void) = dlsym(handle, "AXJapaneseInstallParsers");
-        if (!install || !install()) { puts("parser install failed"); return 1; }
+        if (!install || install() == incompatible) { puts("unexpected parser install result"); return 1; }
         id intent = [[[objc_getClass(argv[2]) alloc] init] autorelease];
         NSDictionary *parsers = [intent performSelector:@selector(parsers)];
-        if (![parsers objectForKey:@"en"] || ![parsers objectForKey:@"ja"]) return 1;
+        if (![parsers objectForKey:@"en"] || ([parsers objectForKey:@"ja"] == nil) != incompatible) return 1;
+        if (incompatible) { puts("incompatible strings: official plugin kept, Japanese not added"); return 0; }
         BOOL weather = strstr(argv[2], "Weather") != NULL;
         NSString *input = weather ? @"明日の東京の天気" : @"アップルの株価";
         id request = [[parsers objectForKey:@"ja"] performSelector:@selector(requestForText:) withObject:input];

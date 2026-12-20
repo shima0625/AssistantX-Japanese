@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include "AXJapaneseParse.h"
+#include "AXStringsCheck.h"
 #ifdef AX_JAPANESE_WEATHER
 #include "AXTextModelGuard.h"
 #endif
@@ -35,7 +36,17 @@ static void AXJapaneseRecord(const char *event, uint32_t value) {
 - (id)requestForText:(NSString *)text;
 @end
 @implementation AX_PARSER_CLASS
+// The request object belongs to the official plugin. If a property is renamed
+// there, leave the query unanswered instead of raising inside Siri.
 - (id)requestForText:(NSString *)text {
+    @try { return [self buildRequestForText:text]; }
+    @catch (NSException *error) {
+        AXJapaneseRecord("request-incompatible", 0);
+        NSLog(@"[AXJapanese] request: %@", error);
+        return nil;
+    }
+}
+- (id)buildRequestForText:(NSString *)text {
     AXJapaneseQuery query;
 #ifndef AX_JAPANESE_WEATHER
     NSString *(*shownText)(void) = dlsym(originalHandle, "AXRequestShownText");
@@ -90,33 +101,52 @@ static void AXJapaneseRecord(const char *event, uint32_t value) {
 static NSDictionary *replacementParsers(id self, SEL selector) {
     NSDictionary *existing = ((id (*)(id, SEL))originalParsers)(self, selector);
     NSMutableDictionary *result = existing ? [[existing mutableCopy] autorelease] : [NSMutableDictionary dictionary];
-    [result setObject:[[[AX_PARSER_CLASS alloc] init] autorelease] forKey:@"ja"];
+    // Prefer an official Japanese parser if AssistantX ever ships one.
+    if (![result objectForKey:@"ja"])
+        [result setObject:[[[AX_PARSER_CLASS alloc] init] autorelease] forKey:@"ja"];
     return result;
+}
+
+static NSString *pluginPath(void) {
+    Dl_info info;
+    if (!dladdr((const void *)&AXPluginMain, &info) || !info.dli_fname) return nil;
+    return [NSString stringWithUTF8String:info.dli_fname];
+}
+
+static int loadOriginal(void) {
+    if (originalMain) return 1;
+    NSString *path = [pluginPath() stringByAppendingString:@".assistantx-original"];
+    if (!path) return 0;
+    originalHandle = dlopen([path fileSystemRepresentation], RTLD_NOW | RTLD_LOCAL);
+    if (!originalHandle) { NSLog(@"[AXJapanese] dlopen: %s", dlerror()); return 0; }
+    originalMain = dlsym(originalHandle, "AXPluginMain");
+    return originalMain != NULL;
 }
 
 // Also used by the on-device smoke test, without invoking host callbacks.
 int AXJapaneseInstallParsers(void) {
-    if (originalMain) return 1;
-    Dl_info info;
-    if (!dladdr((const void *)&AXPluginMain, &info) || !info.dli_fname) return 0;
-    NSString *path = [[NSString stringWithUTF8String:info.dli_fname] stringByAppendingString:@".assistantx-original"];
-    originalHandle = dlopen([path fileSystemRepresentation], RTLD_NOW | RTLD_LOCAL);
-    if (!originalHandle) { NSLog(@"[AXJapanese] dlopen: %s", dlerror()); return 0; }
-    const void *(*entry)(const void *, uint32_t) = dlsym(originalHandle, "AXPluginMain");
-    Class intent = objc_getClass(AX_INTENT_CLASS);
-    Method method = class_getInstanceMethod(intent, @selector(parsers));
-    if (!entry || !method || !objc_getClass(AX_REQUEST_CLASS)) return 0;
-    originalParsers = method_setImplementation(method, (IMP)replacementParsers);
-    originalMain = entry;
+    if (originalParsers) return 1;
+    if (!loadOriginal()) return 0;
+    NSString *key = axIncompatibleString([pluginPath() stringByDeletingLastPathComponent]);
+    if (key) { NSLog(@"[AXJapanese] incompatible string: %@", key); return 0; }
+    Method method = class_getInstanceMethod(objc_getClass(AX_INTENT_CLASS), @selector(parsers));
+    if (!method || !objc_getClass(AX_REQUEST_CLASS)) return 0;
+    originalParsers = method_getImplementation(method);
+    method_setImplementation(method, (IMP)replacementParsers);
     return 1;
 }
 
+// The official plugin always starts, even when Japanese cannot be added to it.
 const void *AXPluginMain(const void *host, uint32_t version) {
     @autoreleasepool {
-        if (!AXJapaneseInstallParsers()) return NULL;
+        if (!loadOriginal()) return NULL;
+        int japanese = 0;
+        @try { japanese = AXJapaneseInstallParsers(); }
+        @catch (NSException *error) { NSLog(@"[AXJapanese] install: %@", error); }
+        AXJapaneseRecord("japanese-installed", japanese);
         const void *result = originalMain(host, version);
 #ifdef AX_JAPANESE_WEATHER
-        if (result) AXJapaneseRecord("text-model-guard", AXInstallTextModelGuard());
+        if (result && japanese) AXJapaneseRecord("text-model-guard", AXInstallTextModelGuard());
 #endif
         AXJapaneseRecord(result ? "host-ready" : "host-rejected", version);
         return result;

@@ -7,7 +7,7 @@ iOS 5〜7のAssistantXで、Appleが聞き取った日本語から天気と株�
 
 ## 動作環境
 
-脱獄済みiOS 5〜7、AssistantX 1.3.1、Weather & Stocksが必要です。iPhone 5（iOS 6.1.4）でプラグインの読み込みと日本語・英語の解析を確認しました。iOS 5とiOS 7（32bit・64bit端末とも）は実機で確認していません。
+脱獄済みiOS 5〜7、AssistantX 1.3.1以降、Weather & Stocksが必要です。iPhone 5（iOS 6.1.4）とAssistantX 1.3.2で、Siriからの動作を確認しました。iOS 5とiOS 7（32bit・64bit端末とも）は実機で確認していません。
 
 ## 導入
 
@@ -20,6 +20,8 @@ Siriの言語を日本語にし、AssistantXの「Server → Address」を空欄
 ## 動作
 
 AssistantXの天気・株価プラグインを読み込み、日本語の問い合わせ解析と応答文を追加します。元の英語プラグインはパッケージ削除時に復元します。
+
+対応するAssistantXの版は固定していません。本体を更新しても、プラグインの仕組みが同じならそのまま動きます。仕組みが変わって日本語を追加できない場合は、元のプラグインだけを動かします。
 
 元のプラグインは[AssistantX](https://github.com/ObscureMosquito/AssistantX)の作者Requisによるものです。本リポジトリには追加部分のソースを収録しています。
 

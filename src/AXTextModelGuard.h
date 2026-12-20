@@ -5,33 +5,24 @@
 
 // Only text-response calls bypass the local ASR readiness check.
 // The audio decoder and its model loading checks are not hooked.
+// Arguments are passed through untyped, so the hooks do not depend on how many
+// object, pointer or BOOL arguments the installed AssistantX version uses.
+#define AX_PARAMS void *a, void *b, void *c, void *d, void *e, void *f, void *g, void *h
+#define AX_ARGS a, b, c, d, e, f, g, h
+typedef uintptr_t (*AXAnyFunction)(AX_PARAMS);
 static pthread_key_t axTextDepth;
-static BOOL (*axOriginalUsable)(void *);
-static BOOL (*axOriginalRecognized)(NSString *, NSString *, NSSet *);
-static void (*axOriginalRequest)(NSString *, NSString *);
-static void (*axOriginalPick)(NSString *, NSString *, NSString *, BOOL);
+static AXAnyFunction axOriginalUsable, axOriginalRecognized, axOriginalRequest, axOriginalPick;
 
 static uintptr_t axDepth(void) { return (uintptr_t)pthread_getspecific(axTextDepth); }
-static void axEnter(void) { pthread_setspecific(axTextDepth, (void *)(axDepth() + 1)); }
-static void axLeave(void) { pthread_setspecific(axTextDepth, (void *)(axDepth() - 1)); }
-static BOOL axUsable(void *problem) {
-    return axDepth() ? YES : axOriginalUsable(problem);
+static uintptr_t axTextCall(AXAnyFunction original, AX_PARAMS) {
+    pthread_setspecific(axTextDepth, (void *)(axDepth() + 1));
+    @try { return original(AX_ARGS); }
+    @finally { pthread_setspecific(axTextDepth, (void *)(axDepth() - 1)); }
 }
-static BOOL axRecognized(NSString *text, NSString *refId, NSSet *plugins) {
-    axEnter();
-    @try { return axOriginalRecognized(text, refId, plugins); }
-    @finally { axLeave(); }
-}
-static void axRequest(NSString *text, NSString *refId) {
-    axEnter();
-    @try { axOriginalRequest(text, refId); }
-    @finally { axLeave(); }
-}
-static void axPick(NSString *text, NSString *shown, NSString *refId, BOOL bubble) {
-    axEnter();
-    @try { axOriginalPick(text, shown, refId, bubble); }
-    @finally { axLeave(); }
-}
+static uintptr_t axUsable(AX_PARAMS) { return axDepth() ? YES : axOriginalUsable(AX_ARGS); }
+static uintptr_t axRecognized(AX_PARAMS) { return axTextCall(axOriginalRecognized, AX_ARGS); }
+static uintptr_t axRequest(AX_PARAMS) { return axTextCall(axOriginalRequest, AX_ARGS); }
+static uintptr_t axPick(AX_PARAMS) { return axTextCall(axOriginalPick, AX_ARGS); }
 
 static int AXInstallTextModelGuard(void) {
     static BOOL installed;
